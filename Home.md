@@ -10,7 +10,7 @@ The tower crane is assembled by a tower mast, a jib, a trolly, and a hook. The h
 
 ![image](https://user-images.githubusercontent.com/101795156/166716717-ded92aa3-faf9-4958-9a9a-e7bd76cfcbdb.png)
 
-The tower-crane gameobject contain a script named TowerCrane, which include main controlling commands. We start with controls of the jib and trolly. 
+The tower-crane gameobject contain a script named TowerCrane, which includes main controlling commands. We start with controls of the jib and trolly. 
 
     void Update()
     {
@@ -36,22 +36,19 @@ The translation of the trolly is similar to the jib's rotation, and controlled b
 
 To make the crane look more physical, the movement of the hook isn't the direct result of these key controls, but using a configurable joint between it and the trolly. As the gravity of the hook is turned on, it will automatically be translated and oscillate below the trolly when the trolly is moved. Because the center of mass of the hook by default isn't ideal, the initial position of the hook needs some fine tuning so that it will not tilt unnaturally. The joint's linear damping of each direction is set to be 30.0, so that oscillation of the hook isn't annoying.  
 
-For the lifting and  
+For the lifting and lowering of the hook, we use two keys **Q** and **E** to control.
 
         if (Input.GetKey(KeyCode.Q))
         {
-            //var joint = m_Trolley.gameObject.GetComponent<ConfigurableJoint>();
             var limit = m_Joint.linearLimit;
             if (limit.limit >= 1f)
             {
                 limit.limit -= CRANE_SOEED * Time.deltaTime;
                 m_Joint.linearLimit = limit;
             }
-
         }
         else if (Input.GetKey(KeyCode.E))
         {
-            //var joint = m_Trolley.gameObject.GetComponent<ConfigurableJoint>();
             var limit = m_Joint.linearLimit;
             if (limit.limit <= 20f)
             {
@@ -61,6 +58,8 @@ For the lifting and
         }
 
         UpdateCable();
+
+We modify the linear limit of the joint to change the hook's height. There is a limitation of the length of the joint. The function `UpdateCable` updates line renderer of the cable.
 
 ## Functions:
 ## UI:
