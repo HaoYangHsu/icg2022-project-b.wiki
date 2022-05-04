@@ -6,11 +6,11 @@ This is where we will explain what we have developed for the crane simulator.
 
 <img width="699" alt="截圖 2022-05-04 下午11 33 56" src="https://user-images.githubusercontent.com/101795156/166717785-25052f34-219c-4df9-898f-415305e41697.png">
 
-The tower crane is assembled by a tower mast, a rib, a trolly, and a hook. The hierarchy of these components is showed in the below figure. The tower mast is supposed not to be moved during a game.
+The tower crane is assembled by a tower mast, a jib, a trolly, and a hook. The hierarchy of these components is showed in the below figure. The tower mast is supposed not to be moved during a game.
 
 ![image](https://user-images.githubusercontent.com/101795156/166716717-ded92aa3-faf9-4958-9a9a-e7bd76cfcbdb.png)
 
-The tower-crane gameobject contain a script named TowerCrane, which include main controlling commands. We start with controls of the rib and trolly. 
+The tower-crane gameobject contain a script named TowerCrane, which include main controlling commands. We start with controls of the jib and trolly. 
 
     void Update()
     {
@@ -30,5 +30,6 @@ The tower-crane gameobject contain a script named TowerCrane, which include main
         {
             m_Trolley.transform.Translate(0, MOVE_SPEED * Time.deltaTime, 0);
 
+When the key **LeftArrow** or **RightArrow** is pressed, the jib will rotate. The center of the jib is set to be the connection point with the tower mast. As the trolly being a child gameobject of the jib, it will move with the jib. There is no limit of the degree of rotation, and the angular velocity is a constant (3.0).  
 ## Functions:
 ## UI:
