@@ -80,3 +80,73 @@ Besides these main cameras, there is also a hook camera fixed on the hook, whose
 
 ## Functions:
 ## UI:
+![image](https://user-images.githubusercontent.com/102281396/166817545-f6337356-6725-457e-9bbb-8ee1290abb1a.png)
+Includes a Timer that can be set up for the time limit, a Maximum height analyzer, and an extra camera to see where the Hook is going.
+
+
+public class Stackdetect : MonoBehaviour
+{
+    [SerializeField] GameObject[] contentity = new GameObject[11];
+    [SerializeField] private Text hitxt;
+    [SerializeField] private Text numtxt;
+    float[] A = new float [11];
+    public int sum = 0;
+    
+
+
+    public float defaultheight = 0;
+    // Start is called before the first frame update
+    void Start()
+    {
+      
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+      
+       
+         detectheight(); 
+     }
+    void detectheight()
+    {
+        for (int i = 0; i < 11; i++)
+        { A[i] = contentity[i].transform.position.y; }
+
+         defaultheight = A.Max();
+
+        hitxt.text = defaultheight.ToString();
+           
+
+        
+
+    }
+}
+
+
+public class Timer: MonoBehaviour
+{
+    [SerializeField] public float time = 600;
+    [SerializeField] private Text timetxt;
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (time > 0)
+        {
+            time -= Time.deltaTime;
+            timetxt.text = time.ToString();
+        }
+        else
+        {
+            Debug.Log("Time's Up!");
+            UnityEditor.EditorApplication.isPlaying = false;
+
+        }
+    }
+}
