@@ -70,7 +70,7 @@ The way for the hook to attach objects is similar to one in the lab 3D Physics. 
 
 ## Cameras:
 
-There are two main cameras, a free camera and a fixed camera. The free camera can translate and rotate in any direction. The fixed camera is placed at the location of control room, which is shown in the below figure.  
+There are two main cameras, a free camera and a fixed camera. The free camera can translate and rotate in any direction. The fixed camera is placed at the location of the control room, whose view is shown in the below figure.  
 
 ![image](https://user-images.githubusercontent.com/101795156/166747009-40a6cb0f-70b3-4a56-8079-26cafdb219f1.png)
 
