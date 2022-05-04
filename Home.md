@@ -1,6 +1,7 @@
 # Welcome to the icg2022-project-b wiki!
 
 This is where we will explain what we have developed for the crane simulator.
+This crane simulator will have you working on a harbor to sort out the containers from the ship and safely unload them to solid land.
 
 ## Controls: 
 
@@ -67,6 +68,34 @@ The way for the hook to attach objects is similar to one in the lab 3D Physics. 
             m_JointForObject = null;
             m_DetectedObject.material.color = Color.white;
             m_DetectedObject = null; 
+Noise
+
+The Containers will make noises when they collide with other objects.
+public class Container : MonoBehaviour
+{
+    public AudioSource bang;
+    [SerializeField] public bool inside = false;
+    [SerializeField] public Text numtxt;
+    [SerializeField] public int innum ;
+
+    public Count script;
+
+    
+
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+        bang = GetComponent<AudioSource>();
+        //Loadtext ts = GetComponent<Loadtext>();
+    }
+
+    void OnCollisionEnter (Collision other) {
+
+        bang.Play();
+    }
+
 
 ## Cameras:
 
@@ -78,10 +107,12 @@ Because the fixed camera is a child object of the jib, the horizontal movement i
 
 Besides these main cameras, there is also a hook camera fixed on the hook, whose scene is always displayed in the right bottom corner. We can judge the distance between the hook and the target object through this camera.
 
-## Functions:
+
 ## UI:
-![image](https://user-images.githubusercontent.com/102281396/166817545-f6337356-6725-457e-9bbb-8ee1290abb1a.png)
+![image](https://user-images.githubusercontent.com/102281396/166818834-8a223740-fa94-416b-873d-1a9791e3c7df.png)
 Includes a Timer that can be set up for the time limit, a Maximum height analyzer, and an extra camera to see where the Hook is going.
+
+
 
 
 public class Stackdetect : MonoBehaviour
