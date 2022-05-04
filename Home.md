@@ -31,5 +31,36 @@ The tower-crane gameobject contain a script named TowerCrane, which include main
             m_Trolley.transform.Translate(0, MOVE_SPEED * Time.deltaTime, 0);
 
 When the key **LeftArrow** or **RightArrow** is pressed, the jib will rotate. The center of the jib is set to be the connection point with the tower mast. As the trolly being a child gameobject of the jib, it will move with the jib. There is no limit of the degree of rotation, and the angular velocity is a constant (3.0).  
+
+The translation of the trolly is similar to the jib's rotation, and controlled by the keys **UpArrow** and **DownArrow**. To keep the trolly on the jib, it will ensure that the position of trolly is within the limit.
+
+To make the crane look more physical, the movement of the hook isn't the direct result of these key controls, but using a configurable joint between it and the trolly. As the gravity of the hook is turned on, it will automatically be translated and oscillate below the trolly when the trolly is moved. Because the center of mass of the hook by default isn't ideal, the initial position of the hook needs some fine tuning so that it will not tilt unnaturally. The joint's linear damping of each direction is set to be 30.0, so that oscillation of the hook isn't annoying.  
+
+For the lifting and  
+
+        if (Input.GetKey(KeyCode.Q))
+        {
+            //var joint = m_Trolley.gameObject.GetComponent<ConfigurableJoint>();
+            var limit = m_Joint.linearLimit;
+            if (limit.limit >= 1f)
+            {
+                limit.limit -= CRANE_SOEED * Time.deltaTime;
+                m_Joint.linearLimit = limit;
+            }
+
+        }
+        else if (Input.GetKey(KeyCode.E))
+        {
+            //var joint = m_Trolley.gameObject.GetComponent<ConfigurableJoint>();
+            var limit = m_Joint.linearLimit;
+            if (limit.limit <= 20f)
+            {
+                limit.limit += CRANE_SOEED * Time.deltaTime;
+                m_Joint.linearLimit = limit;
+            }
+        }
+
+        UpdateCable();
+
 ## Functions:
 ## UI:
