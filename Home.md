@@ -61,5 +61,13 @@ For the lifting and lowering of the hook, we use two keys **Q** and **E** to con
 
 We modify the linear limit of the joint to change the hook's height. There is a limitation of the length of the joint. The function `UpdateCable` updates line renderer of the cable.
 
+The way for the hook to attach objects is similar to one in the lab 3D Physics. The only modification is that attaching and detaching process is repeatable. When an object is detached, the below code will be executed, which shows that prior to be set as `null`, `m_JointForObject` and `m_DetectedObject` will be reset to the state before attaching.
+
+            GameObject.Destroy(m_JointForObject);
+            m_JointForObject = null;
+            m_DetectedObject.material.color = Color.white;
+            m_DetectedObject = null; 
+
+
 ## Functions:
 ## UI:
