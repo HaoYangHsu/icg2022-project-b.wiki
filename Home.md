@@ -68,6 +68,15 @@ The way for the hook to attach objects is similar to one in the lab 3D Physics. 
             m_DetectedObject.material.color = Color.white;
             m_DetectedObject = null; 
 
+## Cameras:
+
+There are two main cameras, a free camera and a fixed camera. The free camera can translate and rotate in any direction. The fixed camera is placed at the location of control room, which is shown in the below figure.  
+
+![image](https://user-images.githubusercontent.com/101795156/166747009-40a6cb0f-70b3-4a56-8079-26cafdb219f1.png)
+
+Because the fixed camera is a child object of the jib, the horizontal movement is fixed with the jib; The vertical movement is controlled by user's mouse. The above left and right figures are the results of this control. 
+
+Besides these main cameras, there is also a hook camera fixed on the hook, whose scene is always displayed in the right bottom corner. We can judge the distance between the hook and the target object through this camera.
 
 ## Functions:
 ## UI:
