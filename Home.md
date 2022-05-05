@@ -116,9 +116,9 @@ Besides these main cameras, there is also a hook camera fixed on the hook, whose
 Includes a Timer that can be set up for the time limit, a Maximum height analyzer, and an extra camera to see where the Hook is going. Also checks how many containers are on land and Scores the player based on time,stacks, and number of containers.
 
 
+### Height detector
 
 ```
-### Height detector
 public class Stackdetect : MonoBehaviour
 {
     [SerializeField] GameObject[] contentity = new GameObject[11];
@@ -158,7 +158,10 @@ public class Stackdetect : MonoBehaviour
     }
 }
 ```
+
 ### Count number of unloaded objects
+
+```
 public class Count: MonoBehaviour
 {
     public int unload = 0;
@@ -193,7 +196,11 @@ public class Count: MonoBehaviour
       numtxt.text = "Unloaded : " + unload.ToString();
     }
 }
+```
+
 ### Scoring system + button
+
+```
 public class Score : MonoBehaviour
 {
     [SerializeField] private Text scoretxt;
@@ -220,9 +227,11 @@ public class Score : MonoBehaviour
 
     }
 }
+```
+
+### Timer Script
 
 ```
-### Timer Script
 public class Timer: MonoBehaviour
 {
     [SerializeField] public float time = 600;
