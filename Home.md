@@ -71,14 +71,14 @@ The way for the hook to attach objects is similar to one in the lab 3D Physics. 
 Noise
 
 The Containers will make noises when they collide with other objects.
-public class Container : MonoBehaviour
-{
-    public AudioSource bang;
-    [SerializeField] public bool inside = false;
-    [SerializeField] public Text numtxt;
-    [SerializeField] public int innum ;
+    public class Container : MonoBehaviour
+    {
+        public AudioSource bang;
+        [SerializeField] public bool inside = false;
+        [SerializeField] public Text numtxt;
+        [SerializeField] public int innum ;
 
-    public Count script;
+        public Count script;
 
     
 
@@ -115,13 +115,13 @@ Includes a Timer that can be set up for the time limit, a Maximum height analyze
 
 
 
-public class Stackdetect : MonoBehaviour
-{
-    [SerializeField] GameObject[] contentity = new GameObject[11];
-    [SerializeField] private Text hitxt;
-    [SerializeField] private Text numtxt;
-    float[] A = new float [11];
-    public int sum = 0;
+    public class Stackdetect : MonoBehaviour
+    {
+        [SerializeField] GameObject[] contentity = new GameObject[11];
+        [SerializeField] private Text hitxt;
+        [SerializeField] private Text numtxt;
+        float[] A = new float [11];
+        public int sum = 0;
     
 
 
