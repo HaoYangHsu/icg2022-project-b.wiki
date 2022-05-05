@@ -110,13 +110,15 @@ Besides these main cameras, there is also a hook camera fixed on the hook, whose
 
 
 ## UI:
-![image](https://user-images.githubusercontent.com/102281396/166818834-8a223740-fa94-416b-873d-1a9791e3c7df.png)
+![image](https://user-images.githubusercontent.com/102281396/166864897-cf69c27b-4643-459a-a1f9-0a2a6c0285c8.png)
 
-Includes a Timer that can be set up for the time limit, a Maximum height analyzer, and an extra camera to see where the Hook is going.
+
+Includes a Timer that can be set up for the time limit, a Maximum height analyzer, and an extra camera to see where the Hook is going. Also checks how many containers are on land and Scores the player based on time,stacks, and number of containers.
 
 
 
 ```
+### Height detector
 public class Stackdetect : MonoBehaviour
 {
     [SerializeField] GameObject[] contentity = new GameObject[11];
@@ -156,8 +158,71 @@ public class Stackdetect : MonoBehaviour
     }
 }
 ```
+### Count number of unloaded objects
+public class Count: MonoBehaviour
+{
+    public int unload = 0;
+    
+    [SerializeField] private Text numtxt;
+    [SerializeField]  bool inside = false;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    private void OnTriggerEnter(Collider collision)
+    {
+        if (collision.gameObject.tag == "block")
+        {
+            inside = true;
+            unload++; }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "block")
+        {
+            inside = false;
+            unload--; }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+      numtxt.text = "Unloaded : " + unload.ToString();
+    }
+}
+### Scoring system + button
+public class Score : MonoBehaviour
+{
+    [SerializeField] private Text scoretxt;
+    public Stackdetect stack;
+    public Timer timeremaining;
+    public Count unloaded;
+    float points;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+    public void print()
+    {
+        Debug.Log(" You scored "+ points.ToString()+ " Nice! ");
+        UnityEditor.EditorApplication.isPlaying = false;
+    }
+    // Update is called once per frame
+    void Update()
+    {
+
+        points = (stack.defaultheight * 100) + (timeremaining.time) + (unloaded.unload*100);
+        scoretxt.text =" Score : " + points.ToString();
+
+    }
+}
 
 ```
+### Timer Script
 public class Timer: MonoBehaviour
 {
     [SerializeField] public float time = 600;
