@@ -155,8 +155,9 @@ public class Stackdetect : MonoBehaviour
 
     }
 }
+```
 
-
+```
 public class Timer: MonoBehaviour
 {
     [SerializeField] public float time = 600;
