@@ -68,9 +68,10 @@ The way for the hook to attach objects is similar to one in the lab 3D Physics. 
             m_JointForObject = null;
             m_DetectedObject.material.color = Color.white;
             m_DetectedObject = null; 
-Noise
+### Noise
 
 The Containers will make noises when they collide with other objects.
+
     public class Container : MonoBehaviour
     {
         public AudioSource bang;
@@ -110,18 +111,19 @@ Besides these main cameras, there is also a hook camera fixed on the hook, whose
 
 ## UI:
 ![image](https://user-images.githubusercontent.com/102281396/166818834-8a223740-fa94-416b-873d-1a9791e3c7df.png)
+
 Includes a Timer that can be set up for the time limit, a Maximum height analyzer, and an extra camera to see where the Hook is going.
 
 
 
-
-    public class Stackdetect : MonoBehaviour
-    {
-        [SerializeField] GameObject[] contentity = new GameObject[11];
-        [SerializeField] private Text hitxt;
-        [SerializeField] private Text numtxt;
-        float[] A = new float [11];
-        public int sum = 0;
+```
+public class Stackdetect : MonoBehaviour
+{
+    [SerializeField] GameObject[] contentity = new GameObject[11];
+    [SerializeField] private Text hitxt;
+    [SerializeField] private Text numtxt;
+    float[] A = new float [11];
+    public int sum = 0;
     
 
 
@@ -181,3 +183,4 @@ public class Timer: MonoBehaviour
         }
     }
 }
+```
